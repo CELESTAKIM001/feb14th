@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Card Generator 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-red: #e63946;
+            --rose-deep: #8b2635;
+            --paper-white: #ffffff;
+            --bg-deep: #0f0c29;
+            --cream: #fef9f3;
+            --gold: #d4af37;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            font-family: 'Playfair Display', serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-red);
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+        }
+
+        .header p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--rose-red);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+        }
+
+        .font-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .font-option {
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .font-option:hover {
+            border-color: var(--rose-red);
+            transform: scale(1.05);
+        }
+
+        .font-option.active {
+            border-color: var(--rose-red);
+            background: white;
+            box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+        }
+
+        .font-option.handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-option.elegant {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Card Preview Container */
+        #cardPreview {
+            position: relative;
+            perspective: 2000px;
+            margin-bottom: 30px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            background: #f1f1f1;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-top: 180px solid #d1d1d1;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+        }
+
+        .card {
+            position: absolute;
+            bottom: 20px;
+            left: 25px;
+            width: 450px;
+            height: 310px;
+            background: var(--paper-white);
+            z-index: 2;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.1, 0.5, 0.3, 1);
+            transform-origin: left;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            box-sizing: border-box;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .front {
+            background: #fff;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .front .rose-icon {
+            font-size: 80px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .front h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--rose-red);
+            margin: 10px 0;
+        }
+
+        .front .instruction {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .back {
+            background: #fff;
+            transform: rotateY(180deg);
+            text-align: center;
+            justify-content: space-around;
+        }
+
+        .back h2 {
+            font-size: 2.2rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .back .message-text {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .rose-garden {
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 50px;
+            display: inline-flex;
+            justify-content: center;
+            gap: 15px;
+            border: 1px dashed var(--rose-red);
+        }
+
+        .rose {
+            font-size: 40px;
+            animation: sway 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--rose-red);
+        }
+
+        /* Animation when opened */
+        .envelope.open .lid {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .card {
+            transform: translateX(450px) rotateY(-180deg);
+            z-index: 5;
+            box-shadow: -20px 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid #fcfcfc;
+            border-top: 175px solid transparent;
+            border-bottom: 175px solid transparent;
+            z-index: 3;
+        }
+        
+        .envelope::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-right: 250px solid #fcfcfc;
+            border-top: 175px solid transparent;
+            border-bottom: 175px solid transparent;
+            z-index: 3;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rose-red), #d62839);
+            color: white;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--rose-red);
+            border: 2px solid var(--rose-red);
+        }
+
+        .btn-secondary:hover {
+            background: var(--rose-red);
+            color: white;
+        }
+
+        /* Share Buttons */
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .share-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .share-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .share-btn.facebook {
+            background: #1877F2;
+        }
+
+        .share-btn.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .share-btn.tiktok {
+            background: #000000;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .envelope {
+                width: 400px;
+                height: 280px;
+            }
+
+            .lid {
+                border-left: 200px solid transparent;
+                border-right: 200px solid transparent;
+                border-top: 144px solid #d1d1d1;
+            }
+
+            .card {
+                width: 360px;
+                height: 248px;
+                left: 20px;
+                bottom: 16px;
+            }
+
+            .envelope.open .card {
+                transform: translateX(360px) rotateY(-180deg);
+            }
+
+            .envelope::after {
+                border-left: 200px solid #fcfcfc;
+                border-top: 140px solid transparent;
+                border-bottom: 140px solid transparent;
+            }
+            
+            .envelope::before {
+                border-right: 200px solid #fcfcfc;
+                border-top: 140px solid transparent;
+                border-bottom: 140px solid transparent;
+            }
+
+            .front h1 {
+                font-size: 3rem;
+            }
+
+            .back h2 {
+                font-size: 1.8rem;
+            }
+
+            .back .message-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .envelope {
+                width: min(400px, 90vw);
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope {
+                width: min(320px, 90vw);
+                height: 224px;
+            }
+
+            .lid {
+                border-left: 160px solid transparent;
+                border-right: 160px solid transparent;
+                border-top: 115px solid #d1d1d1;
+            }
+
+            .card {
+                width: 288px;
+                height: 198px;
+                left: 16px;
+                bottom: 13px;
+                padding: 20px;
+            }
+
+            .card-face {
+                padding: 20px;
+            }
+
+            .envelope.open .card {
+                transform: translateX(288px) rotateY(-180deg);
+            }
+
+            .envelope::after {
+                border-left: 160px solid #fcfcfc;
+                border-top: 112px solid transparent;
+                border-bottom: 112px solid transparent;
+            }
+            
+            .envelope::before {
+                border-right: 160px solid #fcfcfc;
+                border-top: 112px solid transparent;
+                border-bottom: 112px solid transparent;
+            }
+
+            .front h1 {
+                font-size: 2rem;
+            }
+
+            .front .rose-icon {
+                font-size: 50px;
+            }
+
+            .back h2 {
+                font-size: 1.4rem;
+            }
+
+            .back .message-text {
+                font-size: 0.95rem;
+            }
+
+            .signature {
+                font-size: 1.5rem;
+            }
+
+            .rose {
+                font-size: 30px;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: none;
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Valentine Card Generator 💝</h1>
+            <p>Create a personalized Valentine's card for your loved one</p>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>✨ Customize Your Card</h2>
+                
+                <div class="form-group">
+                    <label for="recipientName">Recipient's Name</label>
+                    <input type="text" id="recipientName" placeholder="Enter their name..." value="Elsie">
+                </div>
+
+                <div class="form-group">
+                    <label for="customMessage">Your Message</label>
+                    <textarea id="customMessage" placeholder="Write your heartfelt message...">You are the most beautiful flower in my life.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Message Font Style</label>
+                    <div class="font-options">
+                        <div class="font-option handwritten active" data-font="handwritten">
+                            Handwritten
+                        </div>
+                        <div class="font-option elegant" data-font="elegant">
+                            Elegant
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signature">Your Signature</label>
+                    <input type="text" id="signature" placeholder="e.g., Always yours" value="Always yours ❤️">
+                </div>
+
+                <button class="btn btn-primary" onclick="updatePreview()">
+                    ✨ Update Preview
+                </button>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2>📮 Preview & Download</h2>
+
+                <div id="cardPreview">
+                    <div class="envelope" id="envelope">
+                        <div class="lid"></div>
+                        
+                        <div class="card">
+                            <div class="card-face front">
+                                <div class="rose-icon">🌹</div>
+                                <h1 id="frontName">For Elsie</h1>
+                                <p class="instruction">CLICK TO OPEN</p>
+                            </div>
+                            
+                            <div class="card-face back" id="backContent">
+                                <h2>Happy Valentine's Day!</h2>
+                                
+                                <p class="message-text" id="messageDisplay">You are the most beautiful flower in my life.</p>
+                                
+                                <div class="rose-garden">
+                                    <span class="rose" style="animation-delay: 0s;">🌹</span>
+                                    <span class="rose" style="animation-delay: 0.3s;">🌹</span>
+                                    <span class="rose" style="animation-delay: 0.6s;">🌹</span>
+                                    <span class="rose" style="animation-delay: 0.9s;">🌹</span>
+                                </div>
+
+                                <div class="signature" id="signatureDisplay">Always yours ❤️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="instructions">👆 Click the envelope to see the animation</p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="captureAndDownload()">
+                        📥 Download Card
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetCard()">
+                        🔄 Reset
+                    </button>
+                </div>
+
+                <div class="share-buttons">
+                    <button class="share-btn whatsapp" onclick="shareToWhatsApp()">
+                        💬 WhatsApp
+                    </button>
+                    <button class="share-btn facebook" onclick="shareToFacebook()">
+                        📘 Facebook
+                    </button>
+                    <button class="share-btn instagram" onclick="shareToInstagram()">
+                        📸 Instagram
+                    </button>
+                    <button class="share-btn tiktok" onclick="shareToTikTok()">
+                        🎵 TikTok
+                    </button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <p>⏳ Generating your card...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- html2canvas library for capturing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        let selectedFont = 'handwritten';
+
+        // Toggle envelope animation
+        document.getElementById('envelope').addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+
+        // Font selection
+        document.querySelectorAll('.font-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                selectedFont = this.dataset.font;
+                updatePreview();
+            });
+        });
+
+        // Update preview
+        function updatePreview() {
+            const name = document.getElementById('recipientName').value || 'Someone Special';
+            const message = document.getElementById('customMessage').value || 'You are amazing!';
+            const signature = document.getElementById('signature').value || 'With love';
+
+            document.getElementById('frontName').textContent = `For ${name}`;
+            document.getElementById('messageDisplay').textContent = message;
+            document.getElementById('signatureDisplay').textContent = signature;
+
+            // Apply font style
+            const messageElement = document.getElementById('messageDisplay');
+            if (selectedFont === 'handwritten') {
+                messageElement.style.fontFamily = "'Dancing Script', cursive";
+            } else {
+                messageElement.style.fontFamily = "'Playfair Display', serif";
+                messageElement.style.fontStyle = 'italic';
+            }
+        }
+
+        // Capture and download
+        async function captureAndDownload() {
+            const loading = document.getElementById('loading');
+            loading.classList.add('active');
+
+            // Close the envelope for capture
+            const envelope = document.getElementById('envelope');
+            envelope.classList.remove('open');
+
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            try {
+                const canvas = await html2canvas(document.getElementById('cardPreview'), {
+                    backgroundColor: null,
+                    scale: 2
+                });
+
+                // Convert to blob and download
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    const name = document.getElementById('recipientName').value || 'valentine';
+                    link.download = `valentine-card-${name.toLowerCase().replace(/\s+/g, '-')}.png`;
+                    link.href = url;
+                    link.click();
+                    URL.revokeObjectURL(url);
+                    
+                    loading.classList.remove('active');
+                    alert('✅ Card downloaded! You can now share it on social media.');
+                });
+            } catch (error) {
+                console.error('Error capturing card:', error);
+                loading.classList.remove('active');
+                alert('❌ Error generating card. Please try again.');
+            }
+        }
+
+        // Reset card
+        function resetCard() {
+            document.getElementById('recipientName').value = 'Elsie';
+            document.getElementById('customMessage').value = 'You are the most beautiful flower in my life.';
+            document.getElementById('signature').value = 'Always yours ❤️';
+            updatePreview();
+        }
+
+        // Share functions
+        function shareToWhatsApp() {
+            alert('📥 First download your card, then:\n\n1. Open WhatsApp\n2. Go to the chat\n3. Click the attachment icon\n4. Select "Gallery" or "Photos"\n5. Choose your downloaded card\n6. Send! 💕');
+        }
+
+        function shareToFacebook() {
+            alert('📥 First download your card, then:\n\n1. Open Facebook\n2. Create a new post\n3. Click "Photo/Video"\n4. Select your downloaded card\n5. Add a caption and post! 💕');
+        }
+
+        function shareToInstagram() {
+            alert('📥 First download your card, then:\n\n1. Open Instagram\n2. Tap the + button\n3. Select your downloaded card\n4. Add filters/text if desired\n5. Share to feed or story! 💕');
+        }
+
+        function shareToTikTok() {
+            alert('📥 First download your card, then:\n\n1. Open TikTok\n2. Tap the + button\n3. Upload your downloaded card\n4. Add music and effects\n5. Post! 💕');
+        }
+
+        // Initialize preview
+        updatePreview();
+    </script>
+</body>
+</html>

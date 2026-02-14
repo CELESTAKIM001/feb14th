@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Elsie ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ff6b9d;
+            --secondary-pink: #f06292;
+            --dark-bg: #1a1625;
+            --envelope-white: #ffffff;
+            --paper-cream: #fffef7;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --heart-red: #ff3366;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1625 0%, #2d1b3d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts background animation */
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 0.6;
+            }
+        }
+
+        .background-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            color: var(--primary-pink);
+        }
+
+        .bg-heart:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .bg-heart:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .bg-heart:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .bg-heart:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 1.5s; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .title {
+            text-align: center;
+            color: var(--primary-pink);
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            aspect-ratio: 3 / 2;
+            perspective: 1000px;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.02);
+        }
+
+        /* Envelope Base */
+        .envelope-base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fafafa 0%, #e8e8e8 100%);
+            border-radius: 8px;
+            box-shadow: 0 20px 60px var(--shadow-color);
+            overflow: hidden;
+        }
+
+        /* Envelope Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        /* Heart Seal */
+        .heart-seal {
+            position: absolute;
+            top: calc(50% - 20px);
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2rem, 6vw, 3rem);
+            z-index: 4;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 4px 8px rgba(255, 51, 102, 0.4));
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .envelope-container.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        /* Letter/Card */
+        .letter {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 75%;
+            background: var(--paper-cream);
+            border-radius: 8px;
+            padding: clamp(20px, 5vw, 40px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .envelope-container.open .letter {
+            transform: translateX(-50%) translateY(-120%);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .letter-content h2 {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: var(--secondary-pink);
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .letter-content .greeting {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .letter-content .message {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .letter-content .signature {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--secondary-pink);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Instruction text */
+        .instruction {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            margin-top: 30px;
+            font-family: 'Arial', sans-serif;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope-container.open ~ .instruction {
+            opacity: 0;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 30%; right: 20%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: 25%; left: 25%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: 35%; right: 15%; animation-delay: 1.5s; }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .letter {
+                padding: 20px 15px;
+            }
+            
+            .title {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Touch device support */
+        @media (hover: none) {
+            .envelope-container {
+                cursor: default;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-hearts">
+        <div class="bg-heart">❤️</div>
+        <div class="bg-heart">💕</div>
+        <div class="bg-heart">💖</div>
+        <div class="bg-heart">💗</div>
+    </div>
+
+    <div class="container">
+        <h1 class="title">✨ A Love Letter ✨</h1>
+        
+        <div class="envelope-wrapper">
+            <div class="envelope-container" id="envelope">
+                <div class="envelope-base">
+                    <div class="decoration">
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                        <div class="sparkle"></div>
+                    </div>
+                </div>
+                
+                <div class="letter">
+                    <div class="letter-content">
+                        <h2>Happy Valentine's Day! ❤️</h2>
+                        <p class="greeting">To my dearest Elsie,</p>
+                        <p class="message">
+                            From the moment we met, you've made every day brighter and every moment more meaningful. 
+                            Your smile lights up my world, and your love fills my heart with endless joy.
+                        </p>
+                        <p class="message">
+                            I'm so incredibly lucky to have you by my side. Here's to us, to love, and to all the beautiful moments yet to come.
+                        </p>
+                        <p class="signature">Forever yours 💕</p>
+                    </div>
+                </div>
+
+                <div class="envelope-flap"></div>
+                <div class="heart-seal">❤️</div>
+            </div>
+            
+            <p class="instruction">Click or tap to open ↑</p>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        let isOpen = false;
+
+        envelope.addEventListener('click', function() {
+            if (!isOpen) {
+                envelope.classList.add('open');
+                isOpen = true;
+            } else {
+                envelope.classList.remove('open');
+                isOpen = false;
+            }
+        });
+
+        // Add touch support for mobile
+        envelope.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (!isOpen) {
+                envelope.classList.add('open');
+                isOpen = true;
+            } else {
+                envelope.classList.remove('open');
+                isOpen = false;
+            }
+        });
+    </script>
+</body>
+</html>

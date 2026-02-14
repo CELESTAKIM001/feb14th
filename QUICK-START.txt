@@ -1,0 +1,51 @@
+⚡ QUICK START - DEPLOY IN 2 MINUTES! ⚡
+
+═══════════════════════════════════════════════
+
+STEP 1: Go to https://vercel.com
+        └─ Sign up (it's free!)
+
+STEP 2: Click "Add New Project"
+
+STEP 3: Drag ALL these files into Vercel:
+        ✓ valentine-generator.html
+        ✓ index.html
+        ✓ package.json
+        ✓ vercel.json
+
+STEP 4: Click "Deploy"
+
+DONE! 🎉 Your app is live!
+
+═══════════════════════════════════════════════
+
+📱 TEST IT FIRST:
+   Just double-click "valentine-generator.html"
+   It will open in your browser!
+
+═══════════════════════════════════════════════
+
+📖 NEED MORE HELP?
+   Read: DEPLOYMENT-GUIDE.md
+   Read: PROJECT-SUMMARY.md
+
+═══════════════════════════════════════════════
+
+YOUR APP LETS USERS:
+✅ Enter custom names
+✅ Write personal messages  
+✅ Choose font styles
+✅ Download beautiful cards as PNG
+✅ Share on WhatsApp, Facebook, Instagram, TikTok
+
+═══════════════════════════════════════════════
+
+💡 TIPS:
+- Vercel hosting is FREE forever
+- No coding knowledge needed
+- Your URL will be: yourname.vercel.app
+- Can add custom domain later
+
+═══════════════════════════════════════════════
+
+THAT'S IT! Simple, right? 🚀💝

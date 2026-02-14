@@ -1,0 +1,23 @@
+{
+  "name": "valentine-card-generator",
+  "version": "1.0.0",
+  "description": "Valentine's Day Card Generator - Create personalized cards for your loved ones",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve .",
+    "build": "echo 'No build needed'",
+    "start": "serve ."
+  },
+  "keywords": [
+    "valentine",
+    "card",
+    "generator",
+    "love",
+    "romantic"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
